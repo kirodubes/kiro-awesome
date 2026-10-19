@@ -1,7 +1,7 @@
 ###############################################################################
 #  KEYBINDINGS — awesome
 #  Source: etc/skel/.config/awesome/rc.lua
-#  Generated: 2026.06.30
+#  Generated: 2026.10.19
 #  Reference for the default bindings. Changed yours? Edit this file to match.
 ###############################################################################
 
@@ -56,6 +56,11 @@
   ctrl + alt + w            fastfetch-tweak-tool
   ctrl + alt + End          btop (in alacritty)
   ctrl + alt + o            opera
+  super + ctrl + a          pavucontrol
+  super + ctrl + shift + a  alacritty -e claude (AI agent)
+  super + shift + f         thunar (file manager)
+  super + shift + b         vivaldi-stable (browser)
+  super + shift + m         spotify
 
 ── 2. Window Management ───────────────────────────────────────────────────────
   super + h                 focus left
@@ -147,6 +152,7 @@
   alt + shift + n           variety next + pywal recolor
   alt + shift + p           variety previous + pywal recolor
   alt + shift + u           pywal recolor from current wallpaper
+  XF86AudioMicMute          toggle microphone mute
 
 ── 7. Screenshots ─────────────────────────────────────────────────────────────
   Print                     scrot (full screen to Pictures)
