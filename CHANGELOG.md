@@ -8,7 +8,7 @@
 
 **Technical Details.** Plain rename of the command. `kiro-powermenu` still ships `edu-powermenu` as a second command, so configs users already have in `~/.config` keep working.
 
-**Files Modified.** ``
+**Files Modified.** `etc/skel/.config/awesome/rc.lua`, `etc/skel/.config/awesome/keybindings.txt`
 
 ## 2026.10.19
 

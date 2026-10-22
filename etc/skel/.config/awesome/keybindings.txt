@@ -170,6 +170,6 @@
   ctrl + alt + k            archlinux-logout
   ctrl + alt + l            archlinux-logout (settings)
   ctrl + alt + r            archlinux-betterlockscreen (lock screen)
-  super + shift + x         edu-powermenu
+  super + shift + x         kiro-powermenu
   super + g                 compositor toggle (fastcompmgr)
   alt + x                   Lua execute prompt
