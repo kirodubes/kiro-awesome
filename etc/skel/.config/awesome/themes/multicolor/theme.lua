@@ -291,6 +291,13 @@ function theme.at_screen_connect(s)
     -- Create a tasklist widget
     s.mytasklist = awful.widget.tasklist(s, awful.widget.tasklist.filter.currenttags, awful.util.tasklist_buttons)
 
+    -- App menu icon: the app menu of the leftwm edition (rofi with launcher2.rasi), same as Super+D (Erik, 2026-12-05).
+    -- A Nerd Font, not Font Awesome 7: pango does not use FA7's WOFF2 files and drew a "missing glyph" box.
+    s.kiromenu = wibox.widget.textbox('<span font="JetBrainsMono Nerd Font 11">  </span>')
+    s.kiromenu:buttons(gears.table.join(awful.button({}, 1, function()
+        awful.spawn.with_shell("rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/awesome/rofi/launcher2.rasi")
+    end)))
+
     -- Create the wibox
     s.mywibox = awful.wibar({ position = "top", screen = s, height = dpi(20), bg = theme.bg_normal, fg = theme.fg_normal })
 
@@ -299,6 +306,7 @@ function theme.at_screen_connect(s)
         layout = wibox.layout.align.horizontal,
         { -- Left widgets
             layout = wibox.layout.fixed.horizontal,
+            s.kiromenu,
             --s.mylayoutbox,
             s.mytaglist,
             s.mypromptbox,

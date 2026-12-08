@@ -307,7 +307,7 @@ root.buttons(my_table.join(
 globalkeys = my_table.join(
 
     -- Kiro propagated bindings (from ohmychadwm master)
-    awful.key({ modkey }, "KP_Enter", function() awful.util.spawn("alacritty") end,
+    awful.key({ modkey }, "KP_Enter", function() awful.util.spawn(terminal) end,
         {description = "alacritty", group = "Kiro"}),
     awful.key({ modkey, "Shift" }, "Escape", function() awful.util.spawn("xkill") end,
         {description = "xkill", group = "Kiro"}),
@@ -353,7 +353,7 @@ globalkeys = my_table.join(
     {description = "show dmenu", group = "hotkeys"}),
 
     -- Function keys
-    awful.key({ }, "F12", function () awful.util.spawn( "alacritty" ) end,
+    awful.key({ }, "F12", function () awful.util.spawn( terminal ) end,
         {description = "dropdown terminal" , group = "function keys"}),
 
 
@@ -451,7 +451,7 @@ globalkeys = my_table.join(
     awful.key({ modkey1, altkey   }, "s", function() awful.util.spawn( "fish-tweak-tool" ) end,
         {description = "fish-tweak-tool", group = "alt+ctrl"}),
     awful.key({ modkey1, altkey   }, "t", function() awful.util.spawn( terminal ) end,
-        {description = terminal, group = "alt+ctrl"}),
+        {description = "alacritty", group = "alt+ctrl"}),
     awful.key({ modkey1, altkey   }, "u", function() awful.util.spawn( "pavucontrol" ) end,
         {description = "pulseaudio control", group = "alt+ctrl"}),
     awful.key({ modkey1, altkey   }, "v", function() awful.util.spawn( browser1 ) end,

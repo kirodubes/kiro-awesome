@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro Awesome
+Comment=Kiro Awesome edition (awesome with Kiro's config, created at login when missing)
+Exec=kiro-awesome-session
+Type=Application
+DesktopNames=awesome

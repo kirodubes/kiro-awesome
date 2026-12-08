@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro Awesome" login entry.** It creates the config folder at login when it is missing (a desktop installed after the user was made never got it from skel), and the plain upstream entry is hidden by a pacman hook.
+- Volume tray icon: volctl (with snixembed) instead of volumeicon, which was never installed.
+- App-menu icon on the bar (Super+D's launcher), in the Nerd Font; the selected menu entry has a colour again.
+- awesome itself is now a dependency, so the login works however the package was installed.
+
+### Technical Details
+- Promoted from the testing twin kiro-awesome-nemesis (7b754c3): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the `usr/` copy step, the runtime `depends` and the hide step in `readme.install`.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/awesome/autostart.sh`
+- `etc/skel/.config/awesome/rc.lua`
+- `etc/skel/.config/awesome/rofi/colors.rasi`
+- `etc/skel/.config/awesome/themes/multicolor/theme.lua`
+- `usr/bin/kiro-awesome-hide-upstream-session`
+- `usr/bin/kiro-awesome-session`
+- `usr/share/libalpm/hooks/kiro-awesome-hide-upstream-session.hook`
+- `usr/share/xsessions/kiro-awesome.desktop`
+
 ## 2026.10.22
 
 ### Power menu key calls kiro-powermenu

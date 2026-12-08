@@ -1,0 +1,12 @@
+# Re-hide the upstream awesome session after an install/upgrade restores /usr/share/xsessions/awesome.desktop.
+# Keeps "Kiro Awesome" the only selectable awesome entry. See /usr/bin/kiro-awesome-hide-upstream-session.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/xsessions/awesome.desktop
+
+[Action]
+Description = Hiding upstream awesome session (Kiro Awesome is the supported entry)...
+When = PostTransaction
+Exec = /usr/bin/kiro-awesome-hide-upstream-session
