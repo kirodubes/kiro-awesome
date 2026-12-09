@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.09
+
+### What Changed
+- **Bar widgets and wallpaper no longer cut off after a resolution change at login.** With a saved xrandr layout
+  (`~/.screenlayout/$USER.sh`) the screen showed only the old 1280x800 part: wallpaper cut off and the right side of the
+  bar black (no clock, CPU, memory, systray). Seen 2026-12-09 in the kiro-awesome QEMU VM.
+
+### Technical Details
+- rc.lua started `fastcompmgr -c` itself, alongside autostart.sh. It won the race against the xrandr line in
+  autostart.sh, kept the old root size and painted only that area. autostart.sh already starts fastcompmgr after the
+  layout, so the rc.lua line is gone. Restarting fastcompmgr in the VM fixed the screen, confirming the cause.
+
+### Files Modified
+- `etc/skel/.config/awesome/rc.lua`
+
 ## 2026.12.08
 
 ### What Changed

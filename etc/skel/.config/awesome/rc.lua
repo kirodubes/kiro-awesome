@@ -1193,5 +1193,6 @@ client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_n
 -- }}}
 
 -- Autostart applications
+-- fastcompmgr starts from autostart.sh, after the saved xrandr layout: started here it raced the
+-- resize and kept painting only the old screen size.
 awful.spawn.with_shell("~/.config/awesome/autostart.sh")
-awful.spawn.with_shell("fastcompmgr -c")
