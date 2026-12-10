@@ -35,6 +35,7 @@
   ctrl + alt + v            vivaldi-stable (browser)
   ctrl + alt + f            firefox (browser)
   ctrl + alt + g            chromium (browser)
+  ctrl + alt + h            kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
   ctrl + alt + i            kiro-iso-builder (ISO builder)
   super + shift + Return    thunar (file manager)
   ctrl + alt + b            brave (browser)
@@ -114,7 +115,6 @@
   super + ctrl + h          increase number of columns
   super + ctrl + l          decrease number of columns
   alt + ctrl + j            increment useless gaps
-  alt + ctrl + h            decrement useless gaps
 
 ── 5. Multi-monitor ───────────────────────────────────────────────────────────
   super + ctrl + j          focus next screen

@@ -8,6 +8,11 @@
   and kiro-chadwm do.
   The same change is in the twin kiro-awesome-nemesis, so a later promotion keeps it.
 - Removed the floating window rule for `Arcolinux-calamares-tool.py`, an ArcoLinux tool Kiro never ships.
+- **Ctrl+Alt+H opens the new Kiro TWM Tweak Tool** (resolution, wallpaper, theme, gaps, borders). It used to
+  shrink the gap between windows; Ctrl+Alt+J still grows it, and the tool sets any gap. The package now depends
+  on `kiro-twm-tweak-tool`.
+- **rc.lua loads `~/.config/awesome/kiro-settings.lua`**, the gap and border width the tool saves.
+  The same change is in the twin kiro-awesome-nemesis.
 
 ### Technical Details
 - Right after the polkit agent: `[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum`.
@@ -15,10 +20,14 @@
   to remove it after the install. After the polkit agent, because `calamares_polkit` asks for the password through
   pkexec. The `pgrep` guard keeps a reload of the autostart from opening a second installer.
 - Existing users keep their own config (skel is copied once): only new users and fresh installs get the line.
+- Settings hook right after the second `beautiful.init()`: `pcall(dofile, …)`, then `beautiful.useless_gap` and
+  `beautiful.border_width` through `apply_dpi`. A missing or broken file changes nothing (tested with both). Existing
+  users get the same block from the tool's "Add settings hook" button.
 
 ### Files Modified
 - `etc/skel/.config/awesome/autostart.sh`
 - `etc/skel/.config/awesome/rc.lua`
+- `etc/skel/.config/awesome/keybindings.txt`
 
 ## 2026.12.09
 

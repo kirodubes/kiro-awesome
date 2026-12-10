@@ -227,6 +227,18 @@ lain.layout.cascade.tile.nmaster       = 5
 lain.layout.cascade.tile.ncol          = 2
 
 beautiful.init(string.format("%s/.config/awesome/themes/%s/theme.lua", os.getenv("HOME"), chosen_theme))
+-- kiro-twm-tweak-tool settings (gaps, borders); a missing or broken file changes nothing
+local kiro_ok, kiro_settings = pcall(dofile, os.getenv("HOME") .. "/.config/awesome/kiro-settings.lua")
+if kiro_ok and type(kiro_settings) == "table" then
+    local kiro_beautiful = require("beautiful")
+    local kiro_dpi = require("beautiful.xresources").apply_dpi
+    if tonumber(kiro_settings.useless_gap) then
+        kiro_beautiful.useless_gap = kiro_dpi(kiro_settings.useless_gap)
+    end
+    if tonumber(kiro_settings.border_width) then
+        kiro_beautiful.border_width = kiro_dpi(kiro_settings.border_width)
+    end
+end
 -- }}}
 
 
@@ -652,8 +664,8 @@ globalkeys = my_table.join(
     -- On the fly useless gaps change
     awful.key({ altkey, "Control" }, "j", function () lain.util.useless_gaps_resize(1) end,
               {description = "increment useless gaps", group = "tag"}),
-    awful.key({ altkey, "Control" }, "h", function () lain.util.useless_gaps_resize(-1) end,
-              {description = "decrement useless gaps", group = "tag"}),
+    awful.key({ altkey, "Control" }, "h", function () awful.spawn("kiro-twm-tweak-tool") end,
+              {description = "Kiro TWM Tweak Tool (gaps, theme, wallpaper, resolution)", group = "Kiro"}),
 
     -- Dynamic tagging
     awful.key({ modkey, "Shift" }, "n", function () lain.util.add_tag() end,
