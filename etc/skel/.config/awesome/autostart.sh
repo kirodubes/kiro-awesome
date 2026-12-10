@@ -35,6 +35,11 @@ run xfce4-power-manager                              # Battery / display power m
 run blueberry-tray                                   # Bluetooth manager tray
 run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1  # Polkit auth popups (sudo GUI)
 
+# Live ISO only: start the installer (the bootmnt folder exists only in the live session, so this does nothing once
+# installed). After the polkit agent, because calamares_polkit asks for the password through pkexec. The pgrep
+# guard keeps a reload of this script from opening a second installer.
+sh -c '[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum' &
+
 # ── Compositor ────────────────────────────────────────────────────────────────
 # Provides transparency, shadows and smooth window rendering.
 # fastcompmgr is the lightweight default; toggle with super+g. One at a time.
