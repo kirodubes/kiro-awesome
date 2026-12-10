@@ -1109,7 +1109,6 @@ awful.rules.rules = {
     { rule_any = {
        	class = {
        		"Polkit-gnome-authentication-agent-1",
-			"Arcolinux-calamares-tool.py"
 				},
 				},
       	properties = { floating = true },
