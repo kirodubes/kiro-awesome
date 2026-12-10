@@ -12,6 +12,8 @@
   shrink the gap between windows; Ctrl+Alt+J still grows it, and the tool sets any gap. The package now depends
   on `kiro-twm-tweak-tool`.
 - **rc.lua loads `~/.config/awesome/kiro-settings.lua`**, the gap and border width the tool saves.
+- **Fixed the "Oops, an error happened!" popup from the volume widget** (`theme.lua:203: attempt to concatenate a
+  nil value (field 'level')`). It appeared now and then on the multicolor, blackburn and powerarrow themes.
   The same change is in the twin kiro-awesome-nemesis.
 
 ### Technical Details
@@ -23,11 +25,15 @@
 - Settings hook right after the second `beautiful.init()`: `pcall(dofile, …)`, then `beautiful.useless_gap` and
   `beautiful.border_width` through `apply_dpi`. A missing or broken file changes nothing (tested with both). Existing
   users get the same block from the tool's "Add settings hook" button.
+- Volume fix in the vendored `lain/widget/alsa.lua`: when `amixer` answers without a level, `update()` now returns
+  before calling the theme's `settings()`, the same guard `lain/widget/alsabar.lua` already had (copland uses alsabar
+  and never crashed). One fix covers every theme that uses `lain.widget.alsa`. Tested with a mocked empty answer.
 
 ### Files Modified
 - `etc/skel/.config/awesome/autostart.sh`
 - `etc/skel/.config/awesome/rc.lua`
 - `etc/skel/.config/awesome/keybindings.txt`
+- `etc/skel/.config/awesome/lain/widget/alsa.lua`
 
 ## 2026.12.09
 
