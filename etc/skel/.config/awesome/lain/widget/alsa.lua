@@ -36,6 +36,8 @@ local function factory(args)
     function alsa.update()
         helpers.async(format_cmd, function(mixer)
             local l,s = string.match(mixer, "([%d]+)%%.*%[([%l]*)")
+            -- amixer sometimes answers without a level; the themes' settings() concatenate it and crash (alsabar has the same guard)
+            if not l or not s then return end
             l = tonumber(l)
             if alsa.last.level ~= l or alsa.last.status ~= s then
                 volume_now = { level = l, status = s }
