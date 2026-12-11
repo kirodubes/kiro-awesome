@@ -123,8 +123,8 @@
   super + shift + Right     move window to other screen
 
 ── 6. Multimedia & Hardware ───────────────────────────────────────────────────
-  XF86MonBrightnessUp       brightness +10% (xbacklight)
-  XF86MonBrightnessDown     brightness -10% (xbacklight)
+  XF86MonBrightnessUp       brightness +10% (brightnessctl)
+  XF86MonBrightnessDown     brightness -10% (brightnessctl)
   XF86AudioRaiseVolume      volume up 1% (amixer)
   XF86AudioLowerVolume      volume down 1% (amixer)
   XF86AudioMute             mute toggle

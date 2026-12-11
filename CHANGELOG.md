@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.11
+
+### What Changed
+- **The media keys work out of the box.** Play/pause, next, previous and stop call `playerctl`, which nothing
+  installed; on the KiroTux awesome ISO and on awesome-only installs those keys did nothing. The package now depends
+  on `playerctl`.
+- **The brightness keys use `brightnessctl -c backlight`** instead of `xbacklight`. xbacklight only works where the
+  X driver exposes a backlight property; on most laptops with the modesetting or amdgpu driver it does nothing.
+  Same tool the chadwm editions use since 2026-12-06. New installs only: an existing `~/.config/awesome/rc.lua` keeps
+  the old lines.
+  The same change is in the twin kiro-awesome-nemesis.
+
+### Technical Details
+- `rc.lua` XF86MonBrightnessUp/Down: `brightnessctl -c backlight set +10%` / `set 10%-`. `-c backlight` keeps it
+  off keyboard LEDs (the device brightnessctl picks first on some laptops). `keybindings.txt` follows.
+- Found by comparing the KiroTux awesome ISO's package list with the Wayland KiroTux ISOs (all ship both tools).
+
+### Files Modified
+- `etc/skel/.config/awesome/rc.lua`, `etc/skel/.config/awesome/keybindings.txt`
+
 ## 2026.12.10
 
 ### What Changed
