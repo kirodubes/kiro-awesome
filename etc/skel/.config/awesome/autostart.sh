@@ -50,11 +50,15 @@ run fastcompmgr -c
 run numlockx on                                      # Enable numlock on login
 
 # ── Volume control ────────────────────────────────────────────────────────────
-# volctl 1.x only offers a StatusNotifierItem icon; the awesome systray is XEmbed.
-# snixembed bridges the two. --fork returns once it owns the watcher name, so
-# volctl finds it at start-up.
-command -v snixembed >/dev/null && ! pgrep -x snixembed >/dev/null && snixembed --fork
-run volctl                                           # PipeWire/PulseAudio volume tray
+# Started before the default sink exists, pasystray keeps its blue "not connected" logo: wait up to 10 s for it.
+# No -S (symbolic icons): awesome's tray announces no icon colours, so GTK draws those black on the dark bar.
+(
+  i=0
+  until pactl list short sinks 2>/dev/null | grep -qF "$(pactl get-default-sink 2>/dev/null)" || [ "$i" -ge 20 ]; do
+    sleep 0.5; i=$((i + 1))
+  done
+  run pasystray
+) &
 
 # ── Wallpaper ─────────────────────────────────────────────────────────────────
 # Restore the last wallpaper set by feh (saved to ~/.fehbg automatically).
