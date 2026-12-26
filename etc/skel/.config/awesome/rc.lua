@@ -402,6 +402,8 @@ globalkeys = my_table.join(
         {description = "kiro-keybindings cheatsheet", group = "super"}),
     awful.key({ modkey, modkey1, "Shift" }, "g", function () awful.util.spawn( "gaming-tweak-tool" ) end,
         {description = "Gaming Tweak Tool", group = "super"}),
+    awful.key({ modkey, modkey1, "Shift" }, "v", function () awful.util.spawn( "virtual-machine-tweak-tool" ) end,
+        {description = "Virtual Machine Tweak Tool", group = "super"}),
     awful.key({ modkey }, "e", function () awful.util.spawn( editorgui ) end,
         {description = "run gui editor", group = "super"}),
     --awful.key({ modkey }, "h", function () awful.util.spawn( "urxvt -T 'htop task manager' -e htop" ) end,

@@ -28,6 +28,7 @@
   super + r                 rofi-theme-selector
   super + ctrl + s          kiro-keybindings (cheatsheet)
   super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
+  super + ctrl + shift + v  virtual-machine-tweak-tool (QEMU, VirtualBox)
   ctrl + alt + a            alacritty-tweak-tool
   alt + F2                  xfce4-appfinder (collapsed)
   alt + F3                  xfce4-appfinder
